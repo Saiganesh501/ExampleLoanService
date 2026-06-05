@@ -1,0 +1,15 @@
+services:
+
+  eureka-server:
+    image: eureka-server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+
+  loan-service:
+    image: loan-service
+    container_name: loan-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka-server
